@@ -123,7 +123,7 @@
                             <div class="col-lg-6">
                                 <div class="card-body p-md-5 mx-md-4">
                                     <div class="text-center">
-                                        <img src="{{ asset('images/logo_citra.png') }}" class="img-fluid"
+                                        <img src="{{ asset('images/logo_city.png') }}" class="img-fluid"
                                              alt="Lambang Kota Cimahi">
                                         <h4 class="mt-1 mb-5 pb-1">Sistem Pengaduan Masyarakat Kecamatan Cimahi Utara</h4>
                                     </div>

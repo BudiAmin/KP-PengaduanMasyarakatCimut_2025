@@ -1,5 +1,44 @@
 /* public/css/welcome.css */
-/* Reset dan Base Styles */
+
+/*
+|--------------------------------------------------------------------------
+| CSS Variables for a Cohesive Design
+|--------------------------------------------------------------------------
+|
+| These variables help maintain a consistent color palette and can be
+| easily updated in one place.
+|
+*/
+:root {
+    --primary-color: #206b99; /* Deep Ocean Blue */
+    --primary-light: #4682b4; /* Steel Blue */
+    --primary-extra-light: #e0f2f7; /* Pale Blue for backgrounds */
+    --accent-gradient: linear-gradient(
+        135deg,
+        var(--primary-light),
+        var(--primary-color)
+    );
+
+    --text-primary: #1f2937; /* Very dark grey for headings */
+    --text-secondary: #6b7280; /* Muted grey for body text */
+    --text-light: #ffffff; /* White text */
+    --text-muted-light: rgba(255, 255, 255, 0.8);
+
+    --background-light: #f8fafc;
+    --background-extra-light: #e0f2f7;
+    --background-dark: #111827;
+
+    --border-color: rgba(0, 0, 0, 0.05);
+
+    --shadow-default: 0 10px 40px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Reset and Base Styles
+|--------------------------------------------------------------------------
+*/
 * {
     margin: 0;
     padding: 0;
@@ -12,10 +51,10 @@ html {
 
 body {
     font-family: "Poppins", sans-serif;
-    line-height: 1.6;
-    color: #333;
+    line-height: 1.7; /* Increased for better readability */
+    color: var(--text-secondary);
+    background-color: var(--background-light);
     overflow-x: hidden;
-    background-color: #ffffff; /* Ubah ke putih */
 }
 
 .container {
@@ -24,7 +63,11 @@ body {
     padding: 0 20px;
 }
 
-/* Navigation */
+/*
+|--------------------------------------------------------------------------
+| Navigation
+|--------------------------------------------------------------------------
+*/
 .navbar {
     position: fixed;
     top: 0;
@@ -35,7 +78,7 @@ body {
     z-index: 1000;
     padding: 1rem 0;
     transition: all 0.3s ease;
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-default);
 }
 
 .nav-container {
@@ -53,7 +96,7 @@ body {
     gap: 10px;
     font-weight: 700;
     font-size: 1.5rem;
-    color: #206b99; /* Biru Laut */
+    color: var(--primary-color);
 }
 
 .nav-logo img {
@@ -69,14 +112,14 @@ body {
 
 .nav-link {
     text-decoration: none;
-    color: #333;
+    color: var(--text-primary);
     font-weight: 500;
     transition: color 0.3s ease;
     position: relative;
 }
 
 .nav-link:hover {
-    color: #206b99; /* Biru Laut */
+    color: var(--primary-color);
 }
 
 .nav-link::after {
@@ -86,11 +129,7 @@ body {
     left: 0;
     width: 0;
     height: 2px;
-    background: linear-gradient(
-        90deg,
-        #4682b4,
-        #5f9ea0
-    ); /* Gradien Biru Laut */
+    background: var(--accent-gradient);
     transition: width 0.3s ease;
 }
 
@@ -99,23 +138,19 @@ body {
 }
 
 .btn-login {
-    background: linear-gradient(
-        135deg,
-        #4682b4,
-        #5f9ea0
-    ); /* Gradien Biru Laut */
-    color: white;
+    background: var(--accent-gradient);
+    color: var(--text-light);
     padding: 0.5rem 1.5rem;
     border-radius: 25px;
     text-decoration: none;
     font-weight: 500;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(60, 120, 180, 0.3); /* Shadow disesuaikan */
+    box-shadow: 0 4px 15px rgba(60, 120, 180, 0.3);
 }
 
 .btn-login:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(60, 120, 180, 0.4); /* Shadow disesuaikan */
+    box-shadow: 0 8px 25px rgba(60, 120, 180, 0.4);
 }
 
 .hamburger {
@@ -127,19 +162,19 @@ body {
 .hamburger span {
     width: 25px;
     height: 3px;
-    background: #333;
+    background: var(--text-primary);
     margin: 3px 0;
     transition: 0.3s;
 }
 
-/* Hero Section */
+/*
+|--------------------------------------------------------------------------
+| Hero Section
+|--------------------------------------------------------------------------
+*/
 .hero {
     min-height: 100vh;
-    background: linear-gradient(
-        135deg,
-        #4682b4 0%,
-        #206b99 100%
-    ); /* Gradien Biru Laut */
+    background: var(--accent-gradient);
     position: relative;
     display: flex;
     align-items: center;
@@ -182,7 +217,7 @@ body {
 .hero-title {
     font-size: 4rem;
     font-weight: 700;
-    color: white;
+    color: var(--text-light);
     margin-bottom: 1rem;
     line-height: 1.2;
 }
@@ -190,9 +225,9 @@ body {
 .gradient-text {
     background: linear-gradient(
         135deg,
-        #e0f2f7,
-        #4682b4
-    ); /* Gradien Biru Laut Terang */
+        var(--primary-extra-light),
+        var(--primary-light)
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -200,56 +235,9 @@ body {
 
 .hero-subtitle {
     font-size: 1.2rem;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--text-muted-light);
     margin-bottom: 2rem;
     line-height: 1.6;
-}
-
-.hero-buttons {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 2rem;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    border: none;
-    cursor: pointer;
-    font-size: 1rem;
-}
-
-.btn-primary {
-    background: linear-gradient(
-        135deg,
-        #4682b4,
-        #206b99
-    ); /* Gradien Biru Laut */
-    color: white; /* Warna teks putih agar kontras */
-    box-shadow: 0 10px 30px rgba(60, 120, 180, 0.3);
-}
-
-.btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 40px rgba(60, 120, 180, 0.4);
-}
-
-.btn-secondary {
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(10px);
-}
-
-.btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-3px);
 }
 
 .hero-image {
@@ -265,7 +253,7 @@ body {
     border-radius: 20px;
     padding: 3rem;
     text-align: center;
-    color: white;
+    color: var(--text-light);
     animation: float 6s ease-in-out infinite;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
 }
@@ -273,7 +261,7 @@ body {
 .floating-card i {
     font-size: 4rem;
     margin-bottom: 1rem;
-    color: #e0f2f7; /* Biru Laut Terang */
+    color: var(--primary-extra-light);
 }
 
 .floating-card h3 {
@@ -296,14 +284,14 @@ body {
     bottom: 2rem;
     left: 50%;
     transform: translateX(-50%);
-    color: white;
+    color: var(--text-light);
     animation: bounce 2s infinite;
 }
 
 .scroll-arrow {
     width: 2px;
     height: 30px;
-    background: white;
+    background: var(--text-light);
     margin: 0 auto;
     position: relative;
 }
@@ -315,8 +303,8 @@ body {
     left: -5px;
     width: 12px;
     height: 12px;
-    border-bottom: 2px solid white;
-    border-right: 2px solid white;
+    border-bottom: 2px solid var(--text-light);
+    border-right: 2px solid var(--text-light);
     transform: rotate(45deg);
 }
 
@@ -336,11 +324,15 @@ body {
     }
 }
 
-/* Stats Section */
+/*
+|--------------------------------------------------------------------------
+| Stats Section
+|--------------------------------------------------------------------------
+*/
 .stats {
     padding: 5rem 0;
-    background: #e0f2f7; /* Biru Laut Terang sebagai latar belakang section */
-    color: #1f2937; /* Warna teks gelap agar kontras */
+    background: var(--background-extra-light);
+    color: var(--text-primary);
 }
 
 .stats-grid {
@@ -351,24 +343,20 @@ body {
 
 .stat-item {
     text-align: center;
-    background: #ffffff; /* Tetap putih untuk kartu */
-    backdrop-filter: blur(10px);
+    background: var(--text-light);
     border-radius: 15px;
     padding: 2rem;
-    border: 1px solid #d9e3ea; /* Border lebih terang */
-    transition: transform 0.3s ease;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .stat-item:hover {
     transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
 }
 
 .stat-icon {
-    background: linear-gradient(
-        135deg,
-        #4682b4,
-        #206b99
-    ); /* Gradien Biru Laut */
+    background: var(--accent-gradient);
     width: 80px;
     height: 80px;
     border-radius: 50%;
@@ -377,25 +365,29 @@ body {
     justify-content: center;
     margin: 0 auto 1rem;
     font-size: 2rem;
-    color: white; /* Warna ikon putih */
+    color: var(--text-light);
 }
 
 .stat-number {
     font-size: 3rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
-    color: #206b99; /* Biru Laut */
+    color: var(--primary-color);
 }
 
 .stat-label {
     font-size: 1.1rem;
-    color: #6b7280; /* Warna teks abu-abu */
+    color: var(--text-secondary);
 }
 
-/* Services Section */
+/*
+|--------------------------------------------------------------------------
+| Services Section
+|--------------------------------------------------------------------------
+*/
 .services {
     padding: 5rem 0;
-    background: #f8fafc; /* Tetap sama atau bisa putih juga */
+    background: var(--background-light);
 }
 
 .section-header {
@@ -406,47 +398,40 @@ body {
 .section-header h2 {
     font-size: 3rem;
     font-weight: 700;
-    color: #1f2937;
+    color: var(--text-primary);
     margin-bottom: 1rem;
 }
 
 .section-header p {
     font-size: 1.2rem;
-    color: #6b7280;
+    color: var(--text-secondary);
     max-width: 600px;
     margin: 0 auto;
 }
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(200px, 1fr)
-    ); /* Adjusted minmax for smaller cards */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 2rem;
 }
 
 .service-card {
-    background: white;
+    background: var(--text-light);
     border-radius: 20px;
-    padding: 2rem 1.5rem; /* Adjusted padding */
+    padding: 2rem 1.5rem;
     text-align: center;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-default);
     transition: all 0.3s ease;
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
 }
 
 .service-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--shadow-hover);
 }
 
 .service-icon {
-    background: linear-gradient(
-        135deg,
-        #4682b4,
-        #206b99
-    ); /* Gradien Biru Laut */
+    background: var(--accent-gradient);
     width: 100px;
     height: 100px;
     border-radius: 50%;
@@ -455,7 +440,7 @@ body {
     justify-content: center;
     margin: 0 auto 2rem;
     font-size: 2.5rem;
-    color: white;
+    color: var(--text-light);
     position: relative;
     overflow: hidden;
 }
@@ -483,19 +468,23 @@ body {
 .service-card h3 {
     font-size: 1.5rem;
     font-weight: 600;
-    color: #1f2937;
+    color: var(--text-primary);
     margin-bottom: 1rem;
 }
 
 .service-card p {
-    color: #6b7280;
+    color: var(--text-secondary);
     line-height: 1.6;
 }
 
-/* About Section */
+/*
+|--------------------------------------------------------------------------
+| About Section
+|--------------------------------------------------------------------------
+*/
 .about {
     padding: 5rem 0;
-    background: white;
+    background: var(--text-light);
 }
 
 .about-content {
@@ -508,13 +497,13 @@ body {
 .about-text h2 {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #1f2937;
+    color: var(--text-primary);
     margin-bottom: 1.5rem;
 }
 
 .about-text p {
     font-size: 1.1rem;
-    color: #6b7280;
+    color: var(--text-secondary);
     margin-bottom: 2rem;
     line-height: 1.7;
 }
@@ -530,7 +519,7 @@ body {
     align-items: center;
     gap: 1rem;
     padding: 1rem;
-    background: #f8fafc;
+    background: var(--background-light);
     border-radius: 10px;
     transition: transform 0.3s ease;
 }
@@ -542,12 +531,8 @@ body {
 .feature i {
     width: 50px;
     height: 50px;
-    background: linear-gradient(
-        135deg,
-        #4682b4,
-        #206b99
-    ); /* Gradien Biru Laut */
-    color: white;
+    background: var(--accent-gradient);
+    color: var(--text-light);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -557,12 +542,12 @@ body {
 
 .feature h4 {
     font-weight: 600;
-    color: #1f2937;
+    color: var(--text-primary);
     margin-bottom: 0.25rem;
 }
 
 .feature p {
-    color: #6b7280;
+    color: var(--text-secondary);
     margin: 0;
     font-size: 0.9rem;
 }
@@ -577,10 +562,14 @@ body {
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 }
 
-/* How It Works Section */
+/*
+|--------------------------------------------------------------------------
+| How It Works Section
+|--------------------------------------------------------------------------
+*/
 .how-it-works {
     padding: 5rem 0;
-    background: #e0f2f7; /* Biru Laut Terang */
+    background: var(--primary-extra-light);
 }
 
 .steps {
@@ -599,12 +588,8 @@ body {
 .step-number {
     width: 80px;
     height: 80px;
-    background: linear-gradient(
-        135deg,
-        #4682b4,
-        #206b99
-    ); /* Gradien Biru Laut */
-    color: white;
+    background: var(--accent-gradient);
+    color: var(--text-light);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -620,12 +605,12 @@ body {
 .step-content h3 {
     font-size: 1.3rem;
     font-weight: 600;
-    color: #1f2937;
+    color: var(--text-primary);
     margin-bottom: 1rem;
 }
 
 .step-content p {
-    color: #6b7280;
+    color: var(--text-secondary);
     line-height: 1.6;
 }
 
@@ -633,116 +618,92 @@ body {
     display: none;
 }
 
-/* Contact Section */
-.contact {
+/*
+|--------------------------------------------------------------------------
+| Visi, Misi & Tujuan Section
+|--------------------------------------------------------------------------
+|
+| New styles for the section added in welcome.blade.php
+|
+*/
+.visimisi {
     padding: 5rem 0;
-    background: #1f2937; /* Background gelap tetap atau bisa diubah */
-    color: white;
+    background: var(--text-light);
 }
 
-.contact-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-}
-
-.contact-info h2 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    color: #e0f2f7; /* Biru Laut Terang */
-}
-
-.contact-info p {
-    font-size: 1.1rem;
-    color: rgba(255, 255, 255, 0.8);
-    margin-bottom: 2rem;
-    line-height: 1.6;
-}
-
-.contact-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    padding: 1.5rem;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 15px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: transform 0.3s ease;
-}
-
-.contact-item:hover {
-    transform: translateX(10px);
-}
-
-.contact-item i {
-    width: 50px;
-    height: 50px;
-    background: linear-gradient(
-        135deg,
-        #4682b4,
-        #206b99
-    ); /* Gradien Biru Laut */
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-}
-
-.contact-item h4 {
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    color: #e0f2f7; /* Biru Laut Terang */
-}
-
-.contact-item p {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.8);
-}
-
-.contact-form {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 2rem;
+.visimisi-card {
+    background: var(--background-light);
     border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-default);
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
 }
 
-.form-group {
+.visimisi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.visimisi-card .title {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.8rem;
     margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
 }
 
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    padding: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
-    font-family: inherit;
-    transition: all 0.3s ease;
+.visimisi-card .title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 60px;
+    height: 4px;
+    background: var(--primary-light);
+    border-radius: 2px;
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: rgba(255, 255, 255, 0.6);
+.visimisi-card p,
+.visimisi-card ul {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.7;
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: #e0f2f7; /* Biru Laut Terang */
-    background: rgba(255, 255, 255, 0.15);
+.visimisi-card ul {
+    list-style-type: none;
+    margin-left: 0;
+    padding-left: 0;
 }
 
-/* Footer */
+.visimisi-card li {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.visimisi-card li::before {
+    content: "\f00c"; /* FontAwesome checkmark icon */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 5px;
+    color: var(--primary-color);
+    font-size: 0.9em;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Footer
+|--------------------------------------------------------------------------
+*/
 .footer {
-    background: #111827; /* Background gelap tetap atau bisa diubah */
-    color: white;
+    background: var(--background-dark);
+    color: var(--text-light);
     padding: 3rem 0 1rem;
 }
 
@@ -768,7 +729,7 @@ body {
 .footer-logo h3 {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #e0f2f7; /* Biru Laut Terang */
+    color: var(--primary-extra-light);
 }
 
 .footer-section p {
@@ -781,7 +742,7 @@ body {
     font-size: 1.2rem;
     font-weight: 600;
     margin-bottom: 1rem;
-    color: #e0f2f7; /* Biru Laut Terang */
+    color: var(--primary-extra-light);
 }
 
 .footer-section ul {
@@ -799,7 +760,7 @@ body {
 }
 
 .footer-section ul li a:hover {
-    color: #e0f2f7; /* Biru Laut Terang */
+    color: var(--primary-extra-light);
 }
 
 .social-links {
@@ -812,7 +773,7 @@ body {
     width: 40px;
     height: 40px;
     background: rgba(255, 255, 255, 0.1);
-    color: white;
+    color: var(--text-light);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -822,8 +783,8 @@ body {
 }
 
 .social-links a:hover {
-    background: #4682b4; /* Biru Laut */
-    color: white; /* Warna teks putih */
+    background: var(--primary-light);
+    color: var(--text-light);
     transform: translateY(-3px);
 }
 
@@ -833,7 +794,7 @@ body {
 }
 
 .schedule strong {
-    color: #e0f2f7; /* Biru Laut Terang */
+    color: var(--primary-extra-light);
 }
 
 .footer-bottom {
@@ -842,7 +803,12 @@ body {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     color: rgba(255, 255, 255, 0.6);
 }
-/* Responsive Design */
+
+/*
+|--------------------------------------------------------------------------
+| Responsive Design
+|--------------------------------------------------------------------------
+*/
 @media (max-width: 1024px) {
     .hero-content {
         grid-template-columns: 1fr;
@@ -857,15 +823,6 @@ body {
     .about-content {
         grid-template-columns: 1fr;
         gap: 2rem;
-    }
-
-    .contact-content {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-
-    .services-grid {
-        grid-template-columns: repeat(3, 1fr); /* Adjust for smaller screens */
     }
 }
 
@@ -897,7 +854,7 @@ body {
     }
 
     .services-grid {
-        grid-template-columns: 1fr; /* Single column on very small screens */
+        grid-template-columns: 1fr;
     }
 
     .steps {
@@ -926,9 +883,5 @@ body {
 
     .service-card {
         padding: 2rem 1.5rem;
-    }
-
-    .contact-form {
-        padding: 1.5rem;
     }
 }

@@ -15,7 +15,6 @@
             --primary-light: #e6f0fa; /* Very light blue for subtle accents */
             --success-color: #2f855a; /* Muted, professional green */
             --danger-color: #c53030; /* Authoritative red */
-            --warning-color: #d69e2e; /* Muted, stable orange */
             --info-color: #3182ce; /* Clear, reliable info blue */
 
             --background-body: #f9fafb; /* Off-white for clean background, consistent with admin main-content */
@@ -427,22 +426,22 @@
             .main-container {
                 padding: 1.5rem 0.75rem;
             }
-            
+
             .dashboard-header, .form-container, .history-container {
                 padding: 1.5rem;
                 margin-bottom: 1.5rem;
             }
-            
+
             .welcome-section {
                 flex-direction: column;
                 text-align: center;
                 gap: 1rem;
             }
-            
+
             .welcome-text h1 {
                 font-size: 2rem; /* Adjusted for smaller screens */
             }
-            
+
             .header-actions {
                 flex-direction: column;
                 align-items: center;
@@ -457,12 +456,12 @@
                 left: 50%;
                 transform: translateX(-50%);
             }
-            
+
             .complaint-header {
                 flex-direction: column;
                 align-items: flex-start;
             }
-            
+
             .complaint-meta {
                 flex-direction: column;
                 align-items: flex-start;
@@ -471,6 +470,26 @@
             .complaint-image {
                 max-width: 100%;
             }
+
+            /* Perubahan untuk menumpuk tombol di mode mobile */
+            .field.is-grouped {
+                flex-direction: column;
+            }
+            .field.is-grouped .control {
+                width: 100%;
+            }
+            .field.is-grouped .button {
+                width: 100%; /* Memastikan tombol mengisi lebar penuh */
+            }
+        }
+        
+        .field-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .field-group .field {
+            flex-grow: 1;
         }
 
         /* Loading animation */
